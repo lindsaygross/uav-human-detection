@@ -16,9 +16,11 @@ We train two deep learning models to study robustness to adverse environmental c
 - **Model A (Baseline)**: Trained on clean thermal images only
 - **Model B (Augmented)**: Trained with SAR augmentations (snow, fog/smoke)
 
-**Key Finding**: Model B shows **3x smaller F1 drop** under adverse conditions, proving augmentation improves robustness.
+**Key Finding**: Model B's F1 drops by 0.058 under adverse conditions, against 0.156 for Model A: a 2.7x smaller loss.
 
-[**Website**](https://gregarious-vision-production.up.railway.app/) 
+**Project page:** https://lindsaygross.me/uav-human-detection/
+
+Built at Duke by Lindsay Gross, Shreya Mendi and Andrew Jin. This repository carries the full history of the team repository, [andrewcxjin/computer-vision-project](https://github.com/andrewcxjin/computer-vision-project).
 
 ## Project Structure
 
@@ -107,7 +109,7 @@ For deployment to Hugging Face Spaces or other platforms, see `README_DEPLOY.md`
 | Model A (Baseline) | 0.6249 | **-0.1559** | 0.3087 |
 | Model B (Augmented) | 0.7029 | **-0.0577** | 0.3928 |
 
-**Key Finding**: Model B (trained with augmentations) shows 3x smaller performance drop under adverse conditions.
+**Key Finding**: Model B (trained with augmentations) loses 2.7x less F1 under adverse conditions. mAP in these two tables is averaged over IoU 0.5 to 0.95.
 
 ## Three Model Comparison
 
@@ -171,11 +173,19 @@ numpy>=1.21.0
 ## Dataset
 
 **HIT-UAV Infrared Thermal Dataset**
-- 2,006 thermal images from UAV platforms
+- 2,866 thermal images in this copy (2,008 train, 287 validation, 571 test)
 - High-altitude capture for SAR scenarios
 - Focus on person detection
 
 Download: [Kaggle](https://www.kaggle.com/datasets/pandrii000/hituav-a-highaltitude-infrared-thermal-dataset)
+
+## Project page
+
+`docs/` is a static page published with GitHub Pages by `.github/workflows/pages.yml` on every push to `main` that touches it. One-time setup: **Settings → Pages → Source: GitHub Actions**.
+
+The sample frames on the page are real test images. `python scripts/make_site_figures.py` regenerates them, with the labelled people outlined and with the snow and fog effects from `scripts/augmentations.py`.
+
+`website/` is the earlier Next.js showcase that was deployed on Railway. It is kept for reference and is not what Pages serves.
 
 ## License
 
