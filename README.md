@@ -18,7 +18,7 @@ We train two deep learning models to study robustness to adverse environmental c
 
 **Key Finding**: Model B's F1 drops by 0.058 under adverse conditions, against 0.156 for Model A: a 2.7x smaller loss.
 
-**Project page:** https://lindsaygross.me/uav-human-detection/
+**Project page:** https://lindsaygross.me/uav-human-detection/ (includes a live demo: pick a test frame or upload a photo and both models run on it)
 
 Built at Duke by Lindsay Gross, Shreya Mendi and Andrew Jin. This repository carries the full history of the team repository, [andrewcxjin/computer-vision-project](https://github.com/andrewcxjin/computer-vision-project).
 

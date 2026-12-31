@@ -15,6 +15,7 @@
 <header class="topbar">
   <a class="mark" href="#top"><span class="reticle" aria-hidden="true"></span>UAV · Thermal · Detection</a>
   <nav aria-label="Sections">
+    <a class="try" href="#demo">Try it</a>
     <a href="#finding">Finding</a>
     <a href="#results">Results</a>
     <a href="#method">Method</a>
@@ -34,6 +35,7 @@
         <div><dt>Same test, weather-trained</dt><dd><b class="hot">0.058</b> augmented</dd></div>
         <div><dt>Difference</dt><dd><b>2.7×</b> smaller drop</dd></div>
       </dl>
+      <a class="cta" href="#demo">Try the detectors on a frame <span aria-hidden="true">↓</span></a>
     </div>
 
     <figure class="viewer" aria-labelledby="viewer-cap">
@@ -59,6 +61,70 @@
       </div>
       <figcaption id="viewer-cap">Real test frames. "Labels" outlines the people annotated in the dataset. "Snow" and "Fog" are the synthetic conditions the models were tested under, made with the project's own augmentation code.</figcaption>
     </figure>
+  </section>
+
+  <section id="demo" class="block demo">
+    <p class="kicker">Live demo</p>
+    <h2>Run both detectors on a frame yourself.</h2>
+    <div class="demo-grid">
+      <form class="demo-controls" id="demo-form">
+        <fieldset>
+          <legend><span>1</span> Choose a frame</legend>
+          <div class="picks" id="demo-picks">
+            <button type="button" class="pick" data-sample="assets/frame1-clean.jpg" aria-pressed="true" aria-label="Sample frame 1"><img src="assets/frame1-clean.jpg" alt="" width="128" height="102"></button>
+            <button type="button" class="pick" data-sample="assets/frame2-clean.jpg" aria-pressed="false" aria-label="Sample frame 2"><img src="assets/frame2-clean.jpg" alt="" width="128" height="102"></button>
+            <button type="button" class="pick" data-sample="assets/frame3-clean.jpg" aria-pressed="false" aria-label="Sample frame 3"><img src="assets/frame3-clean.jpg" alt="" width="128" height="102"></button>
+            <label class="pick upload" id="demo-upload" data-on="false">
+              <input type="file" id="demo-file" accept="image/*" class="sr-only">
+              <img id="demo-upload-thumb" alt="" hidden>
+              <span id="demo-upload-label"><b aria-hidden="true">+</b> Your own</span>
+            </label>
+          </div>
+          <p class="hint">Pick a test frame, or upload a photo (you can also drop one anywhere on this section). The models were trained on overhead thermal footage, so that is what they read best.</p>
+        </fieldset>
+        <fieldset>
+          <legend><span>2</span> Set the conditions</legend>
+          <div class="seg" role="group" aria-label="Weather">
+            <button type="button" data-weather="None" aria-pressed="true">Clean</button>
+            <button type="button" data-weather="Snow" aria-pressed="false">Snow</button>
+            <button type="button" data-weather="Fog/Smoke" aria-pressed="false">Fog</button>
+          </div>
+          <label class="slider" id="demo-strength-row" data-off="true">
+            <span>Weather strength</span><output id="demo-strength-out">60%</output>
+            <input type="range" id="demo-strength" min="0.3" max="0.9" step="0.1" value="0.6" disabled>
+          </label>
+          <label class="slider">
+            <span>Minimum confidence</span><output id="demo-conf-out">50%</output>
+            <input type="range" id="demo-conf" min="0.1" max="0.95" step="0.05" value="0.5">
+          </label>
+        </fieldset>
+        <button type="submit" class="run" id="demo-run">Run both models</button>
+        <p class="status" id="demo-status" role="status" aria-live="polite">Takes about ten seconds. The models run on a small shared CPU.</p>
+      </form>
+
+      <div class="demo-out">
+        <div class="results" id="demo-results">
+          <figure class="result">
+            <div class="screen">
+              <img id="demo-out-a" src="assets/frame1-clean.jpg" width="640" height="512" alt="Frame as seen by the baseline model">
+              <span class="hud tl cold">BASELINE</span>
+              <span class="hud bl" id="demo-count-a">NOT RUN YET</span>
+            </div>
+            <figcaption>Model A, trained on clean frames only.</figcaption>
+          </figure>
+          <figure class="result">
+            <div class="screen">
+              <img id="demo-out-b" src="assets/frame1-clean.jpg" width="640" height="512" alt="Frame as seen by the weather-trained model">
+              <span class="hud tl">WEATHER-TRAINED</span>
+              <span class="hud bl" id="demo-count-b">NOT RUN YET</span>
+            </div>
+            <figcaption>Model B, trained with synthetic snow and fog.</figcaption>
+          </figure>
+        </div>
+        <p class="verdict" id="demo-verdict" hidden></p>
+        <p class="note">Each box is a model's guess, drawn with its confidence. A higher count is not a score: nothing here checks the boxes against labels. The measured results are below.</p>
+      </div>
+    </div>
   </section>
 
   <section id="finding" class="block">
@@ -172,12 +238,13 @@
   <div>
     <p class="mark"><span class="reticle" aria-hidden="true"></span>UAV · Thermal · Detection</p>
     <p>Built at Duke by Lindsay Gross, Shreya Mendi and Andrew Jin.</p>
-    <p class="fine">Data: <a href="https://github.com/suojiashun/HIT-UAV-Infrared-Thermal-Dataset">HIT-UAV Infrared Thermal Dataset</a>. Built with PyTorch and TorchVision.</p>
+    <p class="fine">Data: <a href="https://github.com/suojiashun/HIT-UAV-Infrared-Thermal-Dataset">HIT-UAV Infrared Thermal Dataset</a>. Built with PyTorch and TorchVision. The live demo runs the models on a Hugging Face Space set up by Shreya Mendi.</p>
   </div>
   <nav aria-label="Project links">
     <a href="https://github.com/lindsaygross/uav-human-detection">Code ↗</a>
     <a href="https://github.com/lindsaygross/uav-human-detection/blob/main/notebooks/uav_human_detection.ipynb">Training notebook ↗</a>
-    <a href="https://huggingface.co/spaces/shreyamendi/uav-human-detection">Interactive demo ↗</a>
+    <a href="#demo">Live demo ↑</a>
+    <a href="https://huggingface.co/spaces/ShreyaMendi/uav-human-detection">Model server on Hugging Face ↗</a>
   </nav>
 </footer>
 
@@ -206,6 +273,207 @@
   wire('frame', 'frame');
   ['1', '2', '3'].forEach(function (f) {
     ['labels', 'snow', 'fog'].forEach(function (c) { new Image().src = 'assets/frame' + f + '-' + c + '.jpg'; });
+  });
+})();
+</script>
+<script>
+(function () {
+  var SPACE = 'https://shreyamendi-uav-human-detection.hf.space';
+  var API = SPACE + '/gradio_api';
+  var MAX_SIDE = 1280;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('demo-form'), section = $('demo'), runBtn = $('demo-run'), status = $('demo-status');
+  var outA = $('demo-out-a'), outB = $('demo-out-b'), countA = $('demo-count-a'), countB = $('demo-count-b');
+  var verdict = $('demo-verdict'), results = $('demo-results');
+  var fileInput = $('demo-file'), uploadTile = $('demo-upload'), uploadThumb = $('demo-upload-thumb'), uploadLabel = $('demo-upload-label');
+  var strength = $('demo-strength'), conf = $('demo-conf');
+  var samples = document.querySelectorAll('#demo-picks [data-sample]');
+  var weatherBtns = document.querySelectorAll('[data-weather]');
+
+  var state = { src: 'assets/frame1-clean.jpg', blob: null, name: 'frame1-clean.jpg', weather: 'None', busy: false, ran: false };
+  var userUrl = null, timer = null;
+
+  function say(text, kind) { status.textContent = text; status.dataset.kind = kind || ''; }
+  function pct(v) { return Math.round(v * 100) + '%'; }
+
+  function showInput() {
+    outA.src = outB.src = state.src;
+    countA.textContent = countB.textContent = 'NOT RUN YET';
+    verdict.hidden = true;
+    state.ran = false;
+  }
+  function stale() {
+    if (state.ran && !state.busy) say('Settings changed. Run again to update the result.');
+  }
+
+  samples.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (state.busy) return;
+      state.src = b.dataset.sample; state.blob = null; state.name = b.dataset.sample.split('/').pop();
+      samples.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      uploadTile.dataset.on = 'false';
+      showInput();
+      say('Takes about ten seconds. The models run on a small shared CPU.');
+    });
+  });
+
+  // Phone photos can be 10 MB or more. Shrink before sending so the upload and the run stay quick.
+  function prepare(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        var scale = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+        var c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(img.naturalWidth * scale));
+        c.height = Math.max(1, Math.round(img.naturalHeight * scale));
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(function (blob) { blob ? resolve(blob) : reject(new Error('encode')); }, 'image/jpeg', 0.92);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('decode')); };
+      img.src = url;
+    });
+  }
+
+  function useFile(file) {
+    if (!file || state.busy) return;
+    prepare(file).then(function (blob) {
+      if (userUrl) URL.revokeObjectURL(userUrl);
+      userUrl = URL.createObjectURL(blob);
+      state.src = userUrl; state.blob = blob; state.name = 'upload.jpg';
+      samples.forEach(function (o) { o.setAttribute('aria-pressed', 'false'); });
+      uploadThumb.src = userUrl; uploadThumb.hidden = false;
+      uploadLabel.textContent = 'Change';
+      uploadTile.dataset.on = 'true';
+      showInput();
+      say('Your photo is ready. Press Run both models.');
+    }).catch(function () {
+      say('That file could not be read as an image. Try a JPEG or PNG.', 'error');
+    });
+  }
+  fileInput.addEventListener('change', function () { useFile(fileInput.files[0]); fileInput.value = ''; });
+
+  ['dragenter', 'dragover'].forEach(function (t) {
+    section.addEventListener(t, function (e) {
+      if (!e.dataTransfer || Array.prototype.indexOf.call(e.dataTransfer.types, 'Files') < 0) return;
+      e.preventDefault(); section.classList.add('dropping');
+    });
+  });
+  section.addEventListener('dragleave', function (e) { if (!section.contains(e.relatedTarget)) section.classList.remove('dropping'); });
+  section.addEventListener('drop', function (e) {
+    if (!e.dataTransfer || !e.dataTransfer.files.length) return;
+    e.preventDefault(); section.classList.remove('dropping');
+    useFile(e.dataTransfer.files[0]);
+  });
+
+  weatherBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.weather = b.dataset.weather;
+      weatherBtns.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      strength.disabled = state.weather === 'None';
+      $('demo-strength-row').dataset.off = String(strength.disabled);
+      stale();
+    });
+  });
+  strength.addEventListener('input', function () { $('demo-strength-out').textContent = pct(+strength.value); stale(); });
+  conf.addEventListener('input', function () { $('demo-conf-out').textContent = pct(+conf.value); stale(); });
+
+  // ── Talking to the model server (a Gradio app) ──
+  function ok(r) { if (!r.ok) throw new Error('http ' + r.status); return r; }
+
+  function upload(blob, name) {
+    var fd = new FormData(); fd.append('files', blob, name);
+    return fetch(API + '/upload', { method: 'POST', body: fd }).then(ok)
+      .then(function (r) { return r.json(); }).then(function (paths) { return paths[0]; });
+  }
+  function listen(id) {
+    return new Promise(function (resolve, reject) {
+      var es = new EventSource(API + '/call/run_comparison/' + id);
+      var t = setTimeout(function () { es.close(); reject(new Error('timeout')); }, 180000);
+      es.addEventListener('complete', function (e) { clearTimeout(t); es.close(); resolve(JSON.parse(e.data)); });
+      es.addEventListener('error', function () { clearTimeout(t); es.close(); reject(new Error('stream')); });
+    });
+  }
+  function attempt(blob, settings) {
+    return upload(blob, state.name).then(function (path) {
+      return fetch(API + '/call/run_comparison', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ data: [{ path: path, meta: { _type: 'gradio.FileData' } }, settings.conf, settings.weather, settings.strength] })
+      });
+    }).then(ok).then(function (r) { return r.json(); }).then(function (j) { return listen(j.event_id); });
+  }
+  // The server sleeps when nobody has used it for a while. The first request wakes it.
+  function waitAwake(tries) {
+    return fetch(SPACE + '/config', { cache: 'no-store' }).then(ok).catch(function () {
+      if (tries <= 0) throw new Error('asleep');
+      return new Promise(function (r) { setTimeout(r, 5000); }).then(function () { return waitAwake(tries - 1); });
+    });
+  }
+
+  function fileUrl(f) {
+    var u = f && (f.url || (f.path ? API + '/file=' + f.path : ''));
+    return u && u.indexOf(SPACE + '/') === 0 ? u : null;
+  }
+  function readCounts(html) {
+    var text = new DOMParser().parseFromString(String(html || ''), 'text/html').body.textContent.replace(/\s+/g, ' ');
+    var a = /Model A \(Baseline\) (\d+) Objects? Detected/.exec(text);
+    var b = /Model B \(Augmented\) (\d+) Objects? Detected/.exec(text);
+    return { a: a ? +a[1] : null, b: b ? +b[1] : null };
+  }
+  function loaded(img, url) {
+    return new Promise(function (resolve, reject) { img.onload = resolve; img.onerror = reject; img.src = url; });
+  }
+
+  function setBusy(on, label) {
+    state.busy = on; runBtn.disabled = on; results.classList.toggle('busy', on);
+    clearInterval(timer);
+    if (on) {
+      var t0 = Date.now(), base = label;
+      var tick = function () { say(base + ' ' + Math.round((Date.now() - t0) / 1000) + 's'); };
+      setBusy.relabel = function (l) { base = l; tick(); };
+      tick(); timer = setInterval(tick, 1000);
+    }
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (state.busy) return;
+    var settings = { conf: +conf.value, weather: state.weather, strength: +strength.value };
+    var words = { None: 'on the clean frame', Snow: 'under synthetic snow at ' + pct(settings.strength), 'Fog/Smoke': 'under synthetic fog at ' + pct(settings.strength) }[settings.weather];
+    setBusy(true, 'Running both models…');
+    var blob;
+    (state.blob ? Promise.resolve(state.blob) : fetch(state.src).then(ok).then(function (r) { return r.blob(); }))
+      .then(function (b) { blob = b; return attempt(blob, settings); })
+      .catch(function (err) {
+        if (!blob) throw err;
+        setBusy.relabel('Waking the model server. This can take a minute or two…');
+        return waitAwake(36).then(function () { setBusy.relabel('Running both models…'); return attempt(blob, settings); });
+      })
+      .then(function (data) {
+        var a = fileUrl(data[0]), b = fileUrl(data[1]);
+        if (!a || !b) throw new Error('no result');
+        return Promise.all([loaded(outA, a), loaded(outB, b)]).then(function () { return readCounts(data[2]); });
+      })
+      .then(function (n) {
+        var one = function (k) { return k === null ? 'DONE' : k + (k === 1 ? ' DETECTION' : ' DETECTIONS'); };
+        countA.textContent = one(n.a); countB.textContent = one(n.b);
+        if (n.a !== null && n.b !== null) {
+          verdict.textContent = 'Run ' + words + ', keeping boxes at ' + pct(settings.conf) + ' confidence or more: the baseline drew ' + n.a + ' and the weather-trained model drew ' + n.b + '.';
+          verdict.hidden = false;
+        }
+        state.ran = true;
+        setBusy(false);
+        say('Done. Change the weather or the frame and run it again.', 'done');
+      })
+      .catch(function () {
+        setBusy(false);
+        status.dataset.kind = 'error';
+        status.textContent = 'The model server did not answer. Try again in a minute, or ';
+        var a = document.createElement('a');
+        a.href = 'https://huggingface.co/spaces/ShreyaMendi/uav-human-detection'; a.textContent = 'open it on Hugging Face';
+        status.appendChild(a); status.appendChild(document.createTextNode('.'));
+      });
   });
 })();
 </script>
